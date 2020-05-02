@@ -1,6 +1,6 @@
 ## React to `hashchange` events
 
-There are times when authors will need to activate a component based on hash changes, such as when sharing a URL to a specific FAQ item. _These are untested_, but should be fine starting point.
+There are times when authors will need to activate a component based on hash changes, such as when sharing a URL to a specific FAQ item. _These are untested_, but should be a fine starting point.
 
 ### Tablist Example
 
