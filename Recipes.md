@@ -1,35 +1,29 @@
 ## React to `hashchange` events
 
-There are times when authors will need to activate a component based on hash changes, such as when sharing a URL to a specific FAQ item. _These are untested_, but should be a fine starting point.
+There are times when authors will need to activate a component based on hash changes, such as when sharing a URL to a specific FAQ item.
 
 ### Tablist Example
 
+https://goodguyry.github.io/AriaComponents/#second-panel
+
 ```javascript
-import { Tablist } from 'aria-components';
-
-const tabs = document.querySelector('.tabs');
-const panels = document.querySelectorAll('.panel');
-
-const tablist = new Tablist({
-  tabs,
-  panels,
-});
-
-window.addEventListener('load', hashCheck);
-window.addEventListener('hashchange', hashCheck);
+window.addEventListener('load', tablistHashCheck);
+window.addEventListener('hashchange', tablistHashCheck);
 
 /**
- * Check for a hash in the URL and activate the corresponding tab.
+ * Check for a hash in the URL and activate the corresponding panel.
  */
-function hashCheck() {
+function tablistHashCheck() {
   const hash = window.location.hash.replace('#', '');
   const el = document.getElementById(hash);
 
   if (null !== el && el.tablist instanceof Tablist) {
-    const index = el.tablist.tabLinks.indexOf(el);
+    const { tablist } = el;
+    const index = tablist.panels.indexOf(el);
 
     if (-1 < index) {
-      el.tablist.switchTo(index);
+      tablist.switchTo(index);
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   }
 }
@@ -37,29 +31,23 @@ function hashCheck() {
 
 ### Disclosure Example
 
+https://goodguyry.github.io/AriaComponents/#markup-options
+
 ```javascript
-import { Disclosure } from 'aria-components';
-
-const controller = document.querySelector('.toggle');
-const target = document.querySelector('.collapsed');
-
-const disclosure = new Disclosure({ 
-  controller, 
-  target,
-});
-
-window.addEventListener('load', hashCheck);
-window.addEventListener('hashchange', hashCheck);
+window.addEventListener('load', disclosureHashCheck);
+window.addEventListener('hashchange', disclosureHashCheck);
 
 /**
  * Check for a hash in the URL and open the corresponding disclosure.
  */
-function hashCheck() {
+function disclosureHashCheck() {
   const hash = window.location.hash.replace('#', '');
   const el = document.getElementById(hash);
 
   if (null !== el && el.disclosure instanceof Disclosure) {
-    el.disclosure.open();
+    const { disclosure } = el;
+    disclosure.open();
+    disclosure.controller.scrollIntoView({ behavior: 'smooth' });
   }
 }
 ```
