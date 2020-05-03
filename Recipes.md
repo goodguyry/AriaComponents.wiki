@@ -21,7 +21,7 @@ window.addEventListener('hashchange', hashCheck);
 /**
  * Check for a hash in the URL and activate the corresponding tab.
  */
-hashCheck() {
+function hashCheck() {
   const hash = window.location.hash.replace('#', '');
   const el = document.getElementById(hash);
 
@@ -54,7 +54,7 @@ window.addEventListener('hashchange', hashCheck);
 /**
  * Check for a hash in the URL and open the corresponding disclosure.
  */
-hashCheck() {
+function hashCheck() {
   const hash = window.location.hash.replace('#', '');
   const el = document.getElementById(hash);
 
